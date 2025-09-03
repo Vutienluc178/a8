@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Sinh Prompt Công Tác Chủ Nhiệm - Thầy Vũ Tiến Lực</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold text-center mb-2">🎓 App Sinh Prompt Công Tác Chủ Nhiệm</h1>
+            <p class="text-center text-blue-100 text-lg">Thầy Vũ Tiến Lực - Hỗ trợ tạo thông báo chuyên nghiệp</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Form nhập thông tin -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8 card-hover">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center">
+                ✏️ Thông tin cơ bản
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Lớp học</label>
+                    <input type="text" id="className" placeholder="VD: 12A, 11B, 10C..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tên học sinh (nếu có)</label>
+                    <input type="text" id="studentName" placeholder="VD: Nguyễn Văn An" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Ngày/Thời gian</label>
+                    <input type="text" id="dateTime" placeholder="VD: ngày mai, tuần sau, 15/11..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Thông tin bổ sung</label>
+                    <input type="text" id="additionalInfo" placeholder="VD: môn học, địa điểm..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh mục prompt -->
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Kế hoạch học tập -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    📚 Kế hoạch học tập
+                </h3>
+                <div class="space-y-3">
+                    <button onclick="generatePrompt('study_reminder')" 
+                            class="w-full text-left p-4 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors">
+                        <div class="font-medium text-blue-800">Nhắc lịch kiểm tra</div>
+                        <div class="text-sm text-blue-600 mt-1">Thông báo lịch thi, động viên chuẩn bị</div>
+                    </button>
+                    <button onclick="generatePrompt('schedule_change')" 
+                            class="w-full text-left p-4 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors">
+                        <div class="font-medium text-green-800">Thông báo thay đổi TKB</div>
+                        <div class="text-sm text-green-600 mt-1">Cập nhật thời khóa biểu mới</div>
+                    </button>
+                    <button onclick="generatePrompt('exam_plan')" 
+                            class="w-full text-left p-4 bg-purple-50 hover:bg-purple-100 rounded-lg border border-purple-200 transition-colors">
+                        <div class="font-medium text-purple-800">Kế hoạch ôn tập thi</div>
+                        <div class="text-sm text-purple-600 mt-1">Lịch ôn tập, khích lệ tinh thần</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nề nếp - kỷ luật -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    🧑‍🎓 Nề nếp - Kỷ luật
+                </h3>
+                <div class="space-y-3">
+                    <button onclick="generatePrompt('class_rules')" 
+                            class="w-full text-left p-4 bg-orange-50 hover:bg-orange-100 rounded-lg border border-orange-200 transition-colors">
+                        <div class="font-medium text-orange-800">Nội quy lớp học</div>
+                        <div class="text-sm text-orange-600 mt-1">Nhắc nhở nề nếp, đồng phục</div>
+                    </button>
+                    <button onclick="generatePrompt('violation_handling')" 
+                            class="w-full text-left p-4 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors">
+                        <div class="font-medium text-red-800">Xử lý vi phạm</div>
+                        <div class="text-sm text-red-600 mt-1">Khuyên răn, động viên cải thiện</div>
+                    </button>
+                    <button onclick="generatePrompt('duty_hygiene')" 
+                            class="w-full text-left p-4 bg-teal-50 hover:bg-teal-100 rounded-lg border border-teal-200 transition-colors">
+                        <div class="font-medium text-teal-800">Trực nhật & vệ sinh</div>
+                        <div class="text-sm text-teal-600 mt-1">Nhắc nhở nhiệm vụ trực nhật</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hoạt động phong trào -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    🎉 Hoạt động phong trào - Sự kiện
+                </h3>
+                <div class="space-y-3">
+                    <button onclick="generatePrompt('arts_sports')" 
+                            class="w-full text-left p-4 bg-pink-50 hover:bg-pink-100 rounded-lg border border-pink-200 transition-colors">
+                        <div class="font-medium text-pink-800">Tham gia văn nghệ/thể thao</div>
+                        <div class="text-sm text-pink-600 mt-1">Khuyến khích tham gia hội thi</div>
+                    </button>
+                    <button onclick="generatePrompt('field_trip')" 
+                            class="w-full text-left p-4 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition-colors">
+                        <div class="font-medium text-indigo-800">Tham quan - ngoại khóa</div>
+                        <div class="text-sm text-indigo-600 mt-1">Thông báo chuyến tham quan</div>
+                    </button>
+                    <button onclick="generatePrompt('charity')" 
+                            class="w-full text-left p-4 bg-yellow-50 hover:bg-yellow-100 rounded-lg border border-yellow-200 transition-colors">
+                        <div class="font-medium text-yellow-800">Quyên góp - nhân đạo</div>
+                        <div class="text-sm text-yellow-600 mt-1">Kêu gọi ủng hộ từ thiện</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cá nhân & tập thể -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    💌 Cá nhân & Tập thể
+                </h3>
+                <div class="space-y-3">
+                    <button onclick="generatePrompt('praise_student')" 
+                            class="w-full text-left p-4 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors">
+                        <div class="font-medium text-emerald-800">Biểu dương học sinh</div>
+                        <div class="text-sm text-emerald-600 mt-1">Tuyên dương thành tích xuất sắc</div>
+                    </button>
+                    <button onclick="generatePrompt('birthday_wish')" 
+                            class="w-full text-left p-4 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition-colors">
+                        <div class="font-medium text-rose-800">Chúc mừng sinh nhật</div>
+                        <div class="text-sm text-rose-600 mt-1">Lời chúc ấm áp, thân mật</div>
+                    </button>
+                    <button onclick="generatePrompt('exam_motivation')" 
+                            class="w-full text-left p-4 bg-cyan-50 hover:bg-cyan-100 rounded-lg border border-cyan-200 transition-colors">
+                        <div class="font-medium text-cyan-800">Động viên trước kỳ thi</div>
+                        <div class="text-sm text-cyan-600 mt-1">Truyền cảm hứng, tự tin</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thông báo GVCN & Nhà trường -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover lg:col-span-2">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                    🏫 Thông báo GVCN & Nhà trường
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button onclick="generatePrompt('parent_meeting')" 
+                            class="text-left p-4 bg-violet-50 hover:bg-violet-100 rounded-lg border border-violet-200 transition-colors">
+                        <div class="font-medium text-violet-800">Họp phụ huynh</div>
+                        <div class="text-sm text-violet-600 mt-1">Thông báo cuộc họp phụ huynh</div>
+                    </button>
+                    <button onclick="generatePrompt('school_policy')" 
+                            class="text-left p-4 bg-amber-50 hover:bg-amber-100 rounded-lg border border-amber-200 transition-colors">
+                        <div class="font-medium text-amber-800">Chính sách nhà trường</div>
+                        <div class="text-sm text-amber-600 mt-1">Thông báo quy định mới</div>
+                    </button>
+                    <button onclick="generatePrompt('fee_notification')" 
+                            class="text-left p-4 bg-lime-50 hover:bg-lime-100 rounded-lg border border-lime-200 transition-colors">
+                        <div class="font-medium text-lime-800">Thu học phí</div>
+                        <div class="text-sm text-lime-600 mt-1">Thông báo nộp học phí</div>
+                    </button>
+                    <button onclick="generatePrompt('zalo_message')" 
+                            class="text-left p-4 bg-sky-50 hover:bg-sky-100 rounded-lg border border-sky-200 transition-colors">
+                        <div class="font-medium text-sky-800">Tin nhắn Zalo</div>
+                        <div class="text-sm text-sky-600 mt-1">Tin nhắn gửi HS & phụ huynh</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kết quả -->
+        <div id="resultSection" class="mt-8 bg-white rounded-xl shadow-lg p-6 hidden">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                ✨ Prompt đã tạo
+            </h3>
+            <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                <textarea id="generatedPrompt" readonly 
+                          class="w-full h-32 bg-transparent border-none resize-none focus:outline-none text-gray-700"></textarea>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="copyPrompt()" 
+                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+                    📋 Sao chép
+                </button>
+                <button onclick="clearResult()" 
+                        class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                    🗑️ Xóa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prompts = {
+            study_reminder: `Đóng vai trò giáo viên chủ nhiệm xuất sắc, hãy soạn thông báo ngắn gọn, rõ ràng cho học sinh lớp {className} về lịch kiểm tra 1 tiết {additionalInfo} vào {dateTime}, kèm lời nhắc chuẩn bị bài tập ôn tập, giọng văn động viên.`,
+            
+            schedule_change: `Hãy viết thông báo thân thiện, dễ hiểu cho HS lớp {className} về việc thay đổi thời khóa biểu từ {dateTime}, trong đó nêu rõ môn thay đổi {additionalInfo}, tiết, giáo viên, và nhắc HS cập nhật lịch cá nhân.`,
+            
+            exam_plan: `Đóng vai trò GVCN tâm lý, hãy tạo thông báo khích lệ tinh thần HS lớp {className} trước kỳ thi học kỳ, kèm kế hoạch ôn tập ({dateTime}, môn {additionalInfo}, phòng học), ngôn từ gần gũi, động viên.`,
+            
+            class_rules: `Hãy viết thông báo ngắn cho HS lớp {className} về việc thực hiện nề nếp: đi học đúng giờ, mặc đồng phục đầy đủ, giữ vệ sinh lớp học. Giọng văn nghiêm túc nhưng không nặng nề.`,
+            
+            violation_handling: `Đóng vai trò GVCN, hãy soạn thông báo riêng cho HS {studentName} lớp {className} vi phạm nội quy ({additionalInfo}), nhấn mạnh hậu quả nhưng vẫn mang tính khuyên răn, động viên.`,
+            
+            duty_hygiene: `Hãy viết thông báo vui tươi, gọn gàng nhắc nhở nhóm trực nhật lớp {className} hoàn thành tốt nhiệm vụ trong {dateTime}, khích lệ tinh thần trách nhiệm.`,
+            
+            arts_sports: `Đóng vai trò GVCN xuất sắc, hãy viết thông báo ngắn gọn, truyền cảm hứng cho HS lớp {className} tham gia {additionalInfo} vào {dateTime}, kèm thời gian tập luyện.`,
+            
+            field_trip: `Hãy soạn thông báo chi tiết cho HS lớp {className} về chuyến tham quan {additionalInfo} vào {dateTime}: ngày, giờ, trang phục, vật dụng cần mang theo. Giọng văn thân thiện, khích lệ sự háo hức.`,
+            
+            charity: `Đóng vai trò GVCN, hãy viết thông báo kêu gọi HS lớp {className} ủng hộ {additionalInfo} trong {dateTime}. Văn phong giàu tính nhân văn, khuyến khích tinh thần sẻ chia.`,
+            
+            praise_student: `Hãy soạn thông báo ngắn gọn, ấm áp gửi cả lớp {className} để tuyên dương HS {studentName} đã đạt {additionalInfo}, đồng thời khích lệ tập thể noi gương.`,
+            
+            birthday_wish: `Đóng vai trò GVCN, hãy viết lời chúc mừng sinh nhật vui vẻ, thân mật gửi đến HS {studentName} lớp {className} vào {dateTime}, nhắc tên bạn và khích lệ cả lớp cùng chúc.`,
+            
+            exam_motivation: `Hãy viết thông báo truyền cảm hứng, giúp HS lớp {className} giữ tinh thần thoải mái, tự tin trước kỳ thi {additionalInfo} vào {dateTime}. Văn phong ngắn gọn, tích cực, có thông điệp 'Cố gắng hết mình là chiến thắng'.`,
+            
+            parent_meeting: `Đóng vai trò GVCN chuyên nghiệp, hãy soạn thông báo chính thức gửi phụ huynh lớp {className} về cuộc họp vào {dateTime} tại {additionalInfo}. Nêu rõ nội dung họp, thời gian, địa điểm. Văn phong trang trọng, lịch sự.`,
+            
+            school_policy: `Hãy viết thông báo từ nhà trường gửi HS lớp {className} về chính sách/quy định mới: {additionalInfo} có hiệu lực từ {dateTime}. Giải thích rõ ràng, dễ hiểu, nhấn mạnh tầm quan trọng của việc tuân thủ.`,
+            
+            fee_notification: `Đóng vai trò GVCN, hãy soạn thông báo nhắc nhở HS lớp {className} và phụ huynh về việc nộp {additionalInfo} trước {dateTime}. Nêu rõ số tiền, cách thức nộp, hạn chót. Văn phong lịch sự, rõ ràng.`,
+            
+            zalo_message: `Đóng vai trò giáo viên chủ nhiệm xuất sắc và nhà tâm lý học có 20 năm kinh nghiệm. Nhiệm vụ: Soạn một tin nhắn ngắn gọn, truyền cảm hứng để đăng trên nhóm Zalo lớp {className}. Nội dung: {additionalInfo}. Hạn chót: {dateTime}. Giọng văn: thân thiện, khích lệ, dùng icon để tạo hứng thú.`
+        };
+
+        function generatePrompt(type) {
+            const className = document.getElementById('className').value || '{className}';
+            const studentName = document.getElementById('studentName').value || '{studentName}';
+            const dateTime = document.getElementById('dateTime').value || '{dateTime}';
+            const additionalInfo = document.getElementById('additionalInfo').value || '{additionalInfo}';
+
+            let prompt = prompts[type];
+            prompt = prompt.replace(/{className}/g, className);
+            prompt = prompt.replace(/{studentName}/g, studentName);
+            prompt = prompt.replace(/{dateTime}/g, dateTime);
+            prompt = prompt.replace(/{additionalInfo}/g, additionalInfo);
+
+            document.getElementById('generatedPrompt').value = prompt;
+            document.getElementById('resultSection').classList.remove('hidden');
+            
+            // Scroll to result
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyPrompt() {
+            const textarea = document.getElementById('generatedPrompt');
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Show feedback
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '✅ Đã sao chép!';
+            button.classList.add('bg-green-600');
+            button.classList.remove('bg-blue-600');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-600');
+                button.classList.add('bg-blue-600');
+            }, 2000);
+        }
+
+        function clearResult() {
+            document.getElementById('generatedPrompt').value = '';
+            document.getElementById('resultSection').classList.add('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97919e7de07e4a41',t:'MTc1Njg2NDQ2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
